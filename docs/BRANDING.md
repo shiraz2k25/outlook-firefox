@@ -140,18 +140,20 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 
 ### 3.0 Chosen logo (2026-12-17)
 
-The owner supplied the Stratalook logo: a blue wing-and-envelope mark over the "Stratalook" wordmark. The owner assigned it to the project on 2026-12-17.
+The owner supplied the Stratalook logo (2026-12-17, second version): a blue bird with an envelope, over the two-colour "Stratalook" wordmark (navy "Strata", teal "look"). The owner assigned it to the project on 2026-12-17.
 
 Files in this repo:
-- `branding/logo/Stratalook-logo.png` — full logo (mark and wordmark), 1024 x 1024 PNG with clear background.
-- `branding/logo/Stratalook-icon.png` — mark only, square, 1024 x 1024 PNG. Use it for the app icon.
+- `branding/logo/Stratalook-logo.png` — full logo (bird mark and wordmark), 1024 x 1024 PNG with clear background.
+- `branding/logo/Stratalook-icon.png` — bird mark only, square, 1024 x 1024 PNG. Use it for the app icon.
 - `branding/icons/stratalook-{16,22,24,32,48,64,128,256}.png` — app icon sizes, made from the mark.
 - `branding/icons/stratalook.ico` — Windows icon with all sizes up to 256 px.
 
 Notes:
-- The supplied file is a raster image (1024 x 1024). We have no vector SVG master yet. If the owner has one, add it to `branding/logo/`.
-- The main colours: blue `#0B6DC3`, sky blue `#18BDFE`, light blue `#0E95D9`.
+- The supplied file had a tagline under the wordmark: "THUNDERBIRD ENGINE x OUTLOOK". We removed that line from our logo files. It uses the Mozilla mark "Thunderbird" and the Microsoft mark "Outlook", which section 1 and section 2.3 forbid in our own product name, logo and UI.
+- The supplied file is a raster image on a white background (1024 x 1024), not a vector SVG. The white background is now clear. There is no SVG master yet. If the owner has one, add it to `branding/logo/`.
+- The main colours: navy `#133865`, teal `#3C8B9A`, blue, sky blue and a small gold accent.
 - The wordmark is part of the raster image. We do not have the font file, so do not re-type the name in another font for the logo.
+- Do not use the tagline in the app, the installer, the README or the store listing.
 - The `.icns` file for macOS is not made yet; the Windows build does not need it.
 
 General rules:
