@@ -89,6 +89,24 @@ Result: **do not use.** The name is very common in software, and exact marks cov
 
 Both are common words, so many companies use them. A made-up name is safer for a trade mark and for a `.com` domain.
 
+### 2.0d Candidate: Stratalook (checked 2026-12-17)
+
+| Check | Result |
+| --- | --- |
+| Apple App Store | No app named Stratalook on the US or UK store. No Mac app. Other "Strata" apps exist (for example Strata.ca and Strata Title). |
+| Microsoft Store | No app named Stratalook. |
+| Domain `stratalook.com` | No record found (RDAP 404). Likely free. Check with a registrar. |
+| Domains `.net`, `.org` | No record found (RDAP 404). Likely free. |
+| Domains `.app`, `.io`, `.co`, `.tech` | No record found. Likely free. |
+| Trade marks (UK, EU, US) | No exact STRATALOOK mark. Close marks: STRATALOCK (EU accepted; US registered, construction class 37), STRATLOCK (furniture and metals), Stratbook (EU, class 9 software, 2025), Stratology (UK, class 9 software, 2023), STR.Talk (EU, class 9, 2026). |
+| Other use | No email client or large product with this name. "Stratal" is a UK software company, and many "Strata" apps exist. Neither is the same name. |
+
+Result: **the best candidate so far.** It is a new word, no mail product uses it, no exact trade mark exists, and `.com`, `.net` and `.org` seem free.
+
+Small risks before public release:
+- Register `stratalook.com` and the other domains soon, if the owner accepts the name.
+- Close marks Stratbook (EU, class 9) and Stratology (UK, class 9) cover software. Before filing our own trade mark, ask a trade mark attorney.
+
 ### 2.1 Rules for the name
 
 - One or two words. Short, easy to say, easy to spell.
