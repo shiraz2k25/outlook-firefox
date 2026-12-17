@@ -128,7 +128,7 @@ Or start `source\obj-tb\dist\bin\thunderbird.exe` directly.
 
 | Phase | State |
 | --- | --- |
-| 1. Build environment and first unmodified build | Build done (`BUILD_EXIT=0`, 118 min); start test not done yet |
+| 1. Build environment and first unmodified build | Build done (`BUILD_EXIT=0`, 118 min); `thunderbird.exe` starts with a test profile |
 | 2. Put fork on GitHub | Not started |
 | 3. Branding and shell | Not started |
 | 4. OAuth2 (Gmail, Hotmail) | Not started |
