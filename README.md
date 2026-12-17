@@ -1,0 +1,156 @@
+# Thunderbird fork — build notes
+
+This repository keeps the setup files and notes for our own Windows email client.
+The client is a fork of Mozilla Thunderbird with an Outlook 2024 style layout.
+The fork keeps the Mozilla Public License 2.0 (MPL 2.0). We publish all our changes.
+
+Repository: https://github.com/shiraz2k25/outlook-firefox
+
+This file is for Phase 1: build environment and first unmodified build.
+It records the tools, versions, and steps that we used on 2026-12-17.
+
+## 1. Base source
+
+| Part | Source | Branch | Commit | Version |
+| --- | --- | --- | --- | --- |
+| Firefox (source root) | https://github.com/mozilla-firefox/firefox | `release` | `298875c76e` | 162.0.2 |
+| Thunderbird (`comm/`) | https://github.com/thunderbird/thunderbird-desktop | `release` | `ad69e0a0` | 162.0.1 |
+
+Both repositories are shallow clones (`--depth 1 --single-branch`).
+Thunderbird lives in the `comm/` folder inside the Firefox source root.
+We cloned them into `C:\tb-fork\source`.
+
+## 2. Machine
+
+- Windows 11 (x64), `LongPathsEnabled=1`
+- 31.8 GB RAM, 12 logical CPU cores, 295 GB free on `C:`
+
+## 3. Tools and versions
+
+### Installed before setup
+
+| Tool | Version |
+| --- | --- |
+| Git | 2.56.0.windows.2 |
+| Node.js | v26.14.0 |
+| Python | 3.14.6 |
+| Rust (`rustc`, `cargo`) | 1.100.1 (`rustc 1.100.1 20ddd0171 2026-11-25`) |
+| Visual Studio 2022 Community | 17.14.45 |
+| MSVC toolset | 14.44.35207 |
+| Windows SDK | 10.0.26100.0 |
+| winget | present |
+
+### Installed for Mozilla builds
+
+| Tool | Version / location | Installed by |
+| --- | --- | --- |
+| MozillaBuild | latest, `C:\mozilla-build` | manual silent install |
+| Clang (`clang-cl`) | 22.1.8, `%USERPROFILE%\.mozbuild\clang` | `mach bootstrap` |
+| MSVC toolset (extra) | 14.51.36231 | `mach bootstrap` |
+| Windows SDK (extra) | 10.0.28000.0 | `mach bootstrap` |
+| Python for `mach` | 3.12.10 (inside MozillaBuild) | MozillaBuild |
+
+`mach bootstrap` also installed these helper tools in `%USERPROFILE%\.mozbuild`:
+mozmake, nasm, node, nsis, cbindgen, 7zz, dump_syms, fix-stacks, glean, profiler-cli,
+searchfox-cli, socorro-cli, stmo-cli, treeherder-cli, webspec-index.
+
+## 4. Setup steps
+
+1. Check the machine and tools listed above.
+2. Install MozillaBuild to `C:\mozilla-build`.
+   Run the installer with `Start-Process ... /S` from PowerShell.
+   Running the `.exe` directly gave "Permission denied".
+3. Clone the sources into `C:\tb-fork\source`:
+   - Firefox `release` into `source\`
+   - Thunderbird `release` into `source\comm\`
+   The full log is in `clone.log`.
+4. Run `mach bootstrap` (log in `bootstrap.log`, ends with `BOOTSTRAP_EXIT=0`):
+   ```
+   ./mach bootstrap --application-choice='Firefox for Desktop'
+   ```
+   Note: bootstrap overwrote `source\mozconfig` with an empty file.
+   We wrote our `mozconfig` again after bootstrap.
+5. Create `C:\tb-fork\source\mozconfig`:
+   ```
+   # Build Thunderbird from the comm/ subdirectory.
+   ac_add_options --enable-project=comm/mail
+
+   # Release-style build with optimization; no debug build.
+   ac_add_options --enable-optimize
+   ac_add_options --disable-debug
+
+   # Put build output next to the source tree.
+   mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-tb
+   ```
+6. Run the build (see below).
+
+## 5. Build command
+
+We run all `mach` commands from Git Bash through small `.bat` files in `scripts\`.
+Direct `cmd` calls with nested quotes failed from Git Bash.
+
+Build wrapper — `scripts\moz-build.bat`:
+```bat
+@echo off
+set USE_MINTTY=0
+call "C:\mozilla-build\start-shell.bat" -no-start -defterm -here -c "cd /c/tb-fork/source && ./mach build" > C:\tb-fork\build.log 2>&1
+echo BUILD_EXIT=%ERRORLEVEL% >> C:\tb-fork\build.log
+```
+
+Start it from Git Bash:
+```bash
+cmd.exe //c "C:\tb-fork\scripts\moz-build.bat"
+```
+
+- The build log is `C:\tb-fork\build.log`.
+- The last line of a finished build is `BUILD_EXIT=<code>`. `0` means success.
+- Configure took about 51 s; compile uses 12 parallel jobs and took more than 1 hour on this machine.
+- `mach` prints a harmless `pyyaml` dependency warning. The build continues.
+
+Other scripts:
+- `scripts\moz-bootstrap.bat` — rerun bootstrap (writes `bootstrap.log`).
+- `scripts\moz-test.bat` — check the MozillaBuild shell environment.
+- `scripts\moz-bootstrap-help.bat` — show `bootstrap` help.
+
+## 6. Build output and run
+
+- Object folder: `C:\tb-fork\source\obj-tb`
+- Program folder: `C:\tb-fork\source\obj-tb\dist\bin`
+- Program: `thunderbird.exe`
+
+To start the unmodified build, run in the MozillaBuild shell:
+```
+cd /c/tb-fork/source && ./mach run
+```
+Or start `source\obj-tb\dist\bin\thunderbird.exe` directly.
+
+## 7. Status
+
+| Phase | State |
+| --- | --- |
+| 1. Build environment and first unmodified build | Build running; start test not done yet |
+| 2. Put fork on GitHub | Not started |
+| 3. Branding and shell | Not started |
+| 4. OAuth2 (Gmail, Hotmail) | Not started |
+| 5. Contacts | Not started |
+| 6. Calendar | Not started |
+| 7. Integrate and polish | Not started |
+| 8. Windows installer and releases | Not started |
+
+## 8. Folder layout
+
+```
+C:\tb-fork\
+  README.md            this file
+  LICENSE              Mozilla Public License 2.0 (full text)
+  .gitignore           keeps source, build output and logs out of git
+  mozconfig            copy of source\mozconfig, kept for new setups
+  clone.log            log of the source clone
+  bootstrap.log        log of mach bootstrap
+  build.log            log of mach build
+  scripts\             .bat wrappers for MozillaBuild commands
+  source\              Firefox source root (release)
+  source\comm\         Thunderbird source (release)
+  source\mozconfig     build configuration
+  source\obj-tb\       build output
+```

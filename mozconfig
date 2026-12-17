@@ -1,0 +1,9 @@
+# Build Thunderbird from the comm/ subdirectory.
+ac_add_options --enable-project=comm/mail
+
+# Release-style build with optimization; no debug build.
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+
+# Put build output next to the source tree.
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-tb
