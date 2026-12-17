@@ -138,6 +138,24 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 
 ## 3. Logo and visual assets
 
+### 3.0 Chosen logo (2026-12-17)
+
+The owner supplied the Stratalook logo: a blue wing-and-envelope mark over the "Stratalook" wordmark. The owner assigned it to the project on 2026-12-17.
+
+Files in this repo:
+- `branding/logo/Stratalook-logo.png` — full logo (mark and wordmark), 1024 x 1024 PNG with clear background.
+- `branding/logo/Stratalook-icon.png` — mark only, square, 1024 x 1024 PNG. Use it for the app icon.
+- `branding/icons/stratalook-{16,22,24,32,48,64,128,256}.png` — app icon sizes, made from the mark.
+- `branding/icons/stratalook.ico` — Windows icon with all sizes up to 256 px.
+
+Notes:
+- The supplied file is a raster image (1024 x 1024). We have no vector SVG master yet. If the owner has one, add it to `branding/logo/`.
+- The main colours: blue `#0B6DC3`, sky blue `#18BDFE`, light blue `#0E95D9`.
+- The wordmark is part of the raster image. We do not have the font file, so do not re-type the name in another font for the logo.
+- The `.icns` file for macOS is not made yet; the Windows build does not need it.
+
+General rules:
+
 - Make the logo new and original. Assign it to the owner. You may record the author and date in this file.
 - Keep the logo source (SVG) and the exported files in the repo.
 - Export icons in the sizes the build needs: 16, 24, 22, 32, 48, 64, 128, 256 px PNG, plus `.ico` and `.icns`.
@@ -168,7 +186,7 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 
 - [x] Product name chosen and recorded in this file (Stratalook; checks in section 2.0d).
 - [ ] No "Outlook", "Microsoft", "Thunderbird", "Firefox", or "Mozilla" mark in the app UI, icon, installer, or window title.
-- [ ] Our own logo and icons in all sizes. No Mozilla artwork left.
+- [ ] Our own logo and icons in all sizes. No Mozilla artwork left. (Logo files are made, see section 3.0; not yet put in the app.)
 - [ ] No Microsoft or Mozilla images, icons, fonts, or sounds in the repo.
 - [ ] No Microsoft fonts bundled.
 - [ ] MPL 2.0 headers on our new files, and upstream notices unchanged.
@@ -181,5 +199,5 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 | Item | Value | Date |
 | --- | --- | --- |
 | Product name | Stratalook (chosen by owner; checks in section 2.0d) | 2026-12-17 |
-| Logo author / source | not chosen | — |
+| Logo author / source | Supplied by the owner (2026-12-17); files in `branding/` (section 3.0) | 2026-12-17 |
 | Licence | MPL 2.0 (`LICENSE`) | 2026-12-17 |
