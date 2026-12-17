@@ -61,6 +61,34 @@ If the owner still keeps Thunderlook, the About dialog and README must say "not 
 
 Result: **usable, with care.** It is better than Thunderlook. It has no big same-type product, no exact trade mark, and several free domains. But the `.com` is for sale (cost likely high), an App Store app named AeroLook exists, and AEROLOOP is a close mark in software. A name with a free `.com` is safer.
 
+### 2.0c Candidates: Kestrel and Zephyr (checked 2026-12-17)
+
+**Kestrel**
+
+| Check | Result |
+| --- | --- |
+| Apple App Store | Many apps use the name: Kestrel LiNK, Kestrel: Background Bird ID, Kestrel: SSH & Server Manager (Mac), Kestrel: System Monitor (Mac), and more. |
+| Microsoft Store | No clear app named Kestrel in the store search. |
+| Domains | `kestrel.com` (1994), `.net` (1997) and `.app` are taken. `.co.uk`, `.uk` and `.eu` are taken. |
+| Trade marks (UK, EU, US) | 20 live exact KESTREL marks. Several cover class 9 (software), including UK filings of Aug and Jul 2026, EU filings of Aug 2026, and US filings of 2025 and 2026. 99 companies at Companies House use a similar name. |
+| Other use (mail products) | Two other desktop email clients use Kestrel: `kestrel.laibe.cc` (Mac, Windows, Linux) and `kestrelinbox.com` (mail, calendar and people for Windows, macOS, Linux). |
+
+Result: **do not use.** Other email clients for Windows use this name, and exact marks cover software.
+
+**Zephyr**
+
+| Check | Result |
+| --- | --- |
+| Apple App Store | Many apps use the name: Zephyr Connect (kitchen appliances), Zephyr: Rss Reader, Zephyr Weather, Zephyr: AI Calm Companion, and more. |
+| Microsoft Store | No app named Zephyr in the store search results. |
+| Domains | `zephyr.com` (1994), `.net` (1995) and `.app` are taken. `.co.uk`, `.uk` and `.eu` are taken. `zephyr.io` shows no record. |
+| Trade marks (UK, EU, US) | Many live exact ZEPHYR marks. They cover class 9 (US, filed 2025), class 38 telecommunications (UK, 2024), and many other classes. |
+| Other use | Zephyr is a large open-source operating system for small devices (Linux Foundation). Other email tools use the name: `zephyrai.app`, `zephyrapp.org`, and a Zulip chat client for Mac. |
+
+Result: **do not use.** The name is very common in software, and exact marks cover software and telecommunications.
+
+Both are common words, so many companies use them. A made-up name is safer for a trade mark and for a `.com` domain.
+
 ### 2.1 Rules for the name
 
 - One or two words. Short, easy to say, easy to spell.
