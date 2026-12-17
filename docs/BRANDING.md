@@ -27,10 +27,13 @@ The layout can be similar. The icons, colours, name, and logo must be ours.
 
 ## 2. Product name
 
-The product name is **Thunderlook**. The owner chose it on 2026-12-17.
-Use "Thunderlook" for the app name, window title, About dialog, installer, and repo description.
+The product name is **Stratalook**. The owner chose it on 2026-12-17.
+Use "Stratalook" for the app name, window title, About dialog, installer, and repo description.
+Before this choice the owner gave Thunderlook, Aerolook, Kestrel and Zephyr. The checks for those names are kept below as history; do not use them.
 
-### 2.0 Name check results (2026-12-17)
+### 2.0 Name check: Thunderlook (not used)
+
+Checked 2026-12-17. Rejected.
 
 | Check | Result |
 | --- | --- |
@@ -44,7 +47,7 @@ Use "Thunderlook" for the app name, window title, About dialog, installer, and r
 
 Result: **pick another name.** The `.com` domain is taken, a small mail client already uses the name, a software company uses the name, and close marks exist for software. Also "Thunder" is close to the Mozilla mark "Thunderbird".
 
-If the owner still keeps Thunderlook, the About dialog and README must say "not affiliated with Microsoft or Mozilla", and the owner must accept the risks above. Do not use `thunderlook.tech`.
+If the owner had still kept Thunderlook, the About dialog and README would have to say "not affiliated with Microsoft or Mozilla", and the owner would have to accept the risks above. Do not use `thunderlook.tech`.
 
 ### 2.0b Candidate: Aerolook (checked 2026-12-17)
 
@@ -89,7 +92,7 @@ Result: **do not use.** The name is very common in software, and exact marks cov
 
 Both are common words, so many companies use them. A made-up name is safer for a trade mark and for a `.com` domain.
 
-### 2.0d Candidate: Stratalook (checked 2026-12-17)
+### 2.0d Chosen name: Stratalook (checked 2026-12-17)
 
 | Check | Result |
 | --- | --- |
@@ -101,10 +104,10 @@ Both are common words, so many companies use them. A made-up name is safer for a
 | Trade marks (UK, EU, US) | No exact STRATALOOK mark. Close marks: STRATALOCK (EU accepted; US registered, construction class 37), STRATLOCK (furniture and metals), Stratbook (EU, class 9 software, 2025), Stratology (UK, class 9 software, 2023), STR.Talk (EU, class 9, 2026). |
 | Other use | No email client or large product with this name. "Stratal" is a UK software company, and many "Strata" apps exist. Neither is the same name. |
 
-Result: **the best candidate so far.** It is a new word, no mail product uses it, no exact trade mark exists, and `.com`, `.net` and `.org` seem free.
+Result: **chosen by the owner on 2026-12-17.** It is a new word, no mail product uses it, no exact trade mark exists, and `.com`, `.net` and `.org` seem free.
 
-Small risks before public release:
-- Register `stratalook.com` and the other domains soon, if the owner accepts the name.
+Before public release:
+- Register `stratalook.com` and the other domains soon.
 - Close marks Stratbook (EU, class 9) and Stratology (UK, class 9) cover software. Before filing our own trade mark, ask a trade mark attorney.
 
 ### 2.1 Rules for the name
@@ -163,7 +166,7 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 
 ## 5. Checklist before the first public build
 
-- [x] Product name chosen and recorded in this file (Thunderlook; open conflicts noted in section 2).
+- [x] Product name chosen and recorded in this file (Stratalook; checks in section 2.0d).
 - [ ] No "Outlook", "Microsoft", "Thunderbird", "Firefox", or "Mozilla" mark in the app UI, icon, installer, or window title.
 - [ ] Our own logo and icons in all sizes. No Mozilla artwork left.
 - [ ] No Microsoft or Mozilla images, icons, fonts, or sounds in the repo.
@@ -177,6 +180,6 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 
 | Item | Value | Date |
 | --- | --- | --- |
-| Product name | Thunderlook (chosen by owner; see section 2 for open name checks) | 2026-12-17 |
+| Product name | Stratalook (chosen by owner; checks in section 2.0d) | 2026-12-17 |
 | Logo author / source | not chosen | — |
 | Licence | MPL 2.0 (`LICENSE`) | 2026-12-17 |

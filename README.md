@@ -1,7 +1,7 @@
-# Thunderlook — build notes
+# Stratalook — build notes
 
 This repository keeps the setup files and notes for our own Windows email client.
-The product name is Thunderlook. The client is a fork of Mozilla Thunderbird with an Outlook 2024 style layout.
+The product name is Stratalook. The client is a fork of Mozilla Thunderbird with an Outlook 2024 style layout.
 The fork keeps the Mozilla Public License 2.0 (MPL 2.0). We publish all our changes.
 
 Repository: https://github.com/shiraz2k25/outlook-firefox
