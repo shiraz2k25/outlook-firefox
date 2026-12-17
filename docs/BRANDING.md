@@ -27,7 +27,16 @@ The layout can be similar. The icons, colours, name, and logo must be ours.
 
 ## 2. Product name
 
-The final product name is not chosen yet. Use `<PRODUCT_NAME>` as a placeholder until the owner chooses it. Choose the name before Phase 3 starts.
+The product name is **Thunderlook**. The owner chose it on 2026-12-17.
+Use "Thunderlook" for the app name, window title, About dialog, installer, and repo description.
+
+Before we publish a build, the owner must check these points from the name rules:
+- **Conflict found on 2026-12-17:** a small GitHub project `Vladk-el/ThunderLook` is a mail client for computers. Another GitHub project uses the same name and the same product type.
+- **Conflict found on 2026-12-17:** "Thunderlook Limited" is a software company in Hong Kong (`thunderlook.tech`).
+- The name starts with "Thunder", like the Mozilla mark "Thunderbird". It must not suggest that Mozilla makes or supports the app.
+- App Store, Microsoft Store, domain, and trademark checks are not done yet.
+
+If the owner keeps the name, the About dialog and README must say "not affiliated with Microsoft or Mozilla".
 
 ### 2.1 Rules for the name
 
@@ -41,7 +50,7 @@ The final product name is not chosen yet. Use `<PRODUCT_NAME>` as a placeholder 
 
 ### 2.2 Where the name appears
 
-When the name is chosen, change it in all of these places:
+Change the name in all of these places (Phase 3):
 - Branding folder `comm/mail/branding/`: copy or replace the `thunderbird` folder with our own folder. It holds `configure.sh` (`MOZ_APP_DISPLAYNAME`), icons (`.ico`, `.png`, `.icns`), the installer script `branding.nsi`, `VisualElements_*.png`, and the SVG symbol.
 - `comm/mail/moz.configure`: values `MOZ_APP_NAME` ("thunderbird"), `MOZ_APP_VENDOR` ("Mozilla"), and `MOZ_APP_ID`. Use our own values.
 - Window title, About dialog, taskbar name, Start menu name, installer screens, and executable description.
@@ -85,7 +94,7 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 
 ## 5. Checklist before the first public build
 
-- [ ] Product name chosen and recorded in this file.
+- [x] Product name chosen and recorded in this file (Thunderlook; open conflicts noted in section 2).
 - [ ] No "Outlook", "Microsoft", "Thunderbird", "Firefox", or "Mozilla" mark in the app UI, icon, installer, or window title.
 - [ ] Our own logo and icons in all sizes. No Mozilla artwork left.
 - [ ] No Microsoft or Mozilla images, icons, fonts, or sounds in the repo.
@@ -99,6 +108,6 @@ Do not edit the upstream Thunderbird files "in place" as a branding method. Keep
 
 | Item | Value | Date |
 | --- | --- | --- |
-| Product name | `<PRODUCT_NAME>` (not chosen) | — |
+| Product name | Thunderlook (chosen by owner; see section 2 for open name checks) | 2026-12-17 |
 | Logo author / source | not chosen | — |
 | Licence | MPL 2.0 (`LICENSE`) | 2026-12-17 |

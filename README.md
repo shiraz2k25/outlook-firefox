@@ -1,7 +1,7 @@
-# Thunderbird fork — build notes
+# Thunderlook — build notes
 
 This repository keeps the setup files and notes for our own Windows email client.
-The client is a fork of Mozilla Thunderbird with an Outlook 2024 style layout.
+The product name is Thunderlook. The client is a fork of Mozilla Thunderbird with an Outlook 2024 style layout.
 The fork keeps the Mozilla Public License 2.0 (MPL 2.0). We publish all our changes.
 
 Repository: https://github.com/shiraz2k25/outlook-firefox
@@ -128,7 +128,7 @@ Or start `source\obj-tb\dist\bin\thunderbird.exe` directly.
 
 | Phase | State |
 | --- | --- |
-| 1. Build environment and first unmodified build | Build running; start test not done yet |
+| 1. Build environment and first unmodified build | Build done (`BUILD_EXIT=0`, 118 min); start test not done yet |
 | 2. Put fork on GitHub | Not started |
 | 3. Branding and shell | Not started |
 | 4. OAuth2 (Gmail, Hotmail) | Not started |
