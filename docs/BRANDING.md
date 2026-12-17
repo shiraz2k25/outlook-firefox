@@ -1,0 +1,104 @@
+# Branding and licence rules
+
+This file lists the rules for the product name, the logo, and the licence.
+All work in Phases 3 to 8 must follow these rules.
+
+Short form: **copy the Outlook 2024 layout, but none of Microsoft's assets or name, and none of Mozilla's marks.**
+
+## 1. What we may copy, and what we may not
+
+We may copy:
+- The general layout idea: left app rail, folder pane, message list, reading pane, calendar grid.
+- Common window behaviour: menus, toolbars, keyboard shortcuts, drag and drop.
+- Common words: Mail, Calendar, Contacts, Inbox, Sent, Drafts, Archive, Delete, Search.
+
+We may NOT copy or use:
+- Microsoft icons (Fluent icons, Office icons, Windows icons), images, screenshots, or sounds.
+- Microsoft fonts (for example Segoe UI). Do not package or bundle them.
+- The names "Outlook", "Microsoft 365", "Office", "Windows Mail", or the Microsoft logo in the product.
+- Mozilla trademarks: the Thunderbird name and logo, the Firefox name and logo, the Mozilla name and logo, and the "Mozilla Thunderbird" word mark.
+- Any asset that suggests Microsoft or Mozilla makes, sponsors, or endorses this app.
+
+A fork does not get trademark rights from the MPL 2.0 licence.
+The Thunderbird branding `LICENSE` file says this directly: the files are under MPL 2.0, "you are not granted any trademark rights or licenses to the trademarks of the Mozilla Foundation or any party".
+
+The app must not look like an official Microsoft or Mozilla product.
+The layout can be similar. The icons, colours, name, and logo must be ours.
+
+## 2. Product name
+
+The final product name is not chosen yet. Use `<PRODUCT_NAME>` as a placeholder until the owner chooses it. Choose the name before Phase 3 starts.
+
+### 2.1 Rules for the name
+
+- One or two words. Short, easy to say, easy to spell.
+- Not "Outlook", "Microsoft", "Office", "Windows", "Hotmail", "Bing", "Teams", or any Microsoft mark.
+- Not "Thunderbird", "Mozilla", "Firefox", or any Mozilla mark.
+- Not the name of another mail client or company (for example "Spark", "Edison Mail", "Postbox").
+- Does not imply that Microsoft or Mozilla makes or supports the app.
+- Check before the choice: a web search for the name, a check of the App Store and Microsoft Store, a check that the GitHub organisation name and the domain are free, and a basic trademark search in our market.
+- Record the choice, date, and reason in this file.
+
+### 2.2 Where the name appears
+
+When the name is chosen, change it in all of these places:
+- Branding folder `comm/mail/branding/`: copy or replace the `thunderbird` folder with our own folder. It holds `configure.sh` (`MOZ_APP_DISPLAYNAME`), icons (`.ico`, `.png`, `.icns`), the installer script `branding.nsi`, `VisualElements_*.png`, and the SVG symbol.
+- `comm/mail/moz.configure`: values `MOZ_APP_NAME` ("thunderbird"), `MOZ_APP_VENDOR` ("Mozilla"), and `MOZ_APP_ID`. Use our own values.
+- Window title, About dialog, taskbar name, Start menu name, installer screens, and executable description.
+- Strings that say "Thunderbird" to the user.
+
+Do not edit the upstream Thunderbird files "in place" as a branding method. Keep our branding in our own folder and in our branch `outlook-shell`, so upstream updates stay easy.
+
+### 2.3 Provider names
+
+- "Gmail", "Google", "Hotmail", "Outlook.com", and "Microsoft" may appear only to name the account provider the user signs in to, for example "Sign in with Google" or "Add Outlook.com account".
+- Use these names as plain text. Do not use their logos unless the provider's sign-in branding rules allow it. When in doubt, use text only.
+- Do not use "Outlook" to describe our own product, window, or feature. Write "Mail", "Calendar", or "Contacts" instead.
+
+## 3. Logo and visual assets
+
+- Make the logo new and original. Assign it to the owner. You may record the author and date in this file.
+- Keep the logo source (SVG) and the exported files in the repo.
+- Export icons in the sizes the build needs: 16, 24, 22, 32, 48, 64, 128, 256 px PNG, plus `.ico` and `.icns`.
+- Replace all Thunderbird artwork: app icons, `default*.png`, `addressbook.ico`, `TB-symbolic.svg`, `VisualElements_*.png`, `background.png`, splash and installer images.
+- Use our own icon style and colour palette. Do not trace, recolor, or crop Microsoft or Mozilla icons.
+- Use only fonts that are open-licensed or already on Windows as system fonts. Do not bundle Microsoft fonts. If we bundle a font, it must have a licence that allows redistribution (for example SIL OFL), and the licence file must go in the repo.
+- Third-party images, icons, and fonts need a licence that allows our use. Record each one with its source and licence in the repo.
+
+## 4. Licence rules (MPL 2.0)
+
+- The project uses the Mozilla Public License 2.0. The full text is in `LICENSE`.
+- Every new source file gets the short MPL 2.0 header:
+  ```
+  /* This Source Code Form is subject to the terms of the Mozilla Public
+   * License, v. 2.0. If a copy of the MPL was not distributed with this
+   * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+  ```
+  Use the comment style of the file type.
+- Keep the MPL 2.0 headers and Mozilla copyright notices in all upstream files. Do not remove them.
+- Our changes go on the public fork branch `outlook-shell`. All of our versions are kept there.
+- When we give a build to another person, MPL 2.0 requires us to tell them how to get the source. Put the source repository link in the About dialog and in the installer or release notes.
+- Keep the licence notices of third-party code that Thunderbird ships. Do not hide or remove the About licence page.
+- The About dialog must show: our product name and version, a copyright line for the fork, the MPL 2.0 notice, and a link to <https://github.com/shiraz2k25/outlook-firefox> and the source fork.
+- New third-party code or assets must have a licence compatible with MPL 2.0 (for example MPL 2.0, MIT, BSD, Apache 2.0, or SIL OFL for fonts). Add them to a list with source and licence. Do not add GPL-only or "all rights reserved" files.
+- Do not use the name "Outlook", "Microsoft", or "Mozilla" in the GitHub repo description in a way that suggests an official product. Write "fork of Thunderbird" and "not affiliated with Microsoft or Mozilla".
+
+## 5. Checklist before the first public build
+
+- [ ] Product name chosen and recorded in this file.
+- [ ] No "Outlook", "Microsoft", "Thunderbird", "Firefox", or "Mozilla" mark in the app UI, icon, installer, or window title.
+- [ ] Our own logo and icons in all sizes. No Mozilla artwork left.
+- [ ] No Microsoft or Mozilla images, icons, fonts, or sounds in the repo.
+- [ ] No Microsoft fonts bundled.
+- [ ] MPL 2.0 headers on our new files, and upstream notices unchanged.
+- [ ] About dialog shows our name, MPL 2.0 notice, source link, and "not affiliated with Microsoft or Mozilla".
+- [ ] Source fork is public and has our branch.
+- [ ] README and repo description say "fork of Thunderbird" and "not affiliated with Microsoft or Mozilla".
+
+## 6. Decision record
+
+| Item | Value | Date |
+| --- | --- | --- |
+| Product name | `<PRODUCT_NAME>` (not chosen) | — |
+| Logo author / source | not chosen | — |
+| Licence | MPL 2.0 (`LICENSE`) | 2026-12-17 |
