@@ -46,6 +46,21 @@ Result: **pick another name.** The `.com` domain is taken, a small mail client a
 
 If the owner still keeps Thunderlook, the About dialog and README must say "not affiliated with Microsoft or Mozilla", and the owner must accept the risks above. Do not use `thunderlook.tech`.
 
+### 2.0b Candidate: Aerolook (checked 2026-12-17)
+
+| Check | Result |
+| --- | --- |
+| Apple App Store | One app named "AeroLook" on the China store (id6773740068), by AeroPre: aviation weather and flight tools. No Mac app. No AeroLook on the US or UK store search. |
+| Microsoft Store | No app named exactly Aerolook. "AeroLookout" exists: a drone flight zone app. |
+| Domain `aerolook.com` | Taken. Registered 2013-01-04, expires 2027-01-04. It is listed for sale on HugeDomains. |
+| Domains `.net`, `.org` | No record found. Likely free. Check with a registrar. |
+| Domains `.app`, `.io`, `.co`, `.tech` | No record found. Likely free. |
+| Domains `.co.uk`, `.uk`, `.eu` | Listed as free by TMGuard. |
+| Trade marks (UK, EU, US) | No exact AEROLOOK mark. Close live marks: AEROLOOP (US, class 9 software, registered 2024 and filed 2026), AEROLOCK (several classes), AURALOOK. |
+| Other use | "Aerolook" is a common word in Brazil for travel clothes. Many small apps and blogs use names like it. |
+
+Result: **usable, with care.** It is better than Thunderlook. It has no big same-type product, no exact trade mark, and several free domains. But the `.com` is for sale (cost likely high), an App Store app named AeroLook exists, and AEROLOOP is a close mark in software. A name with a free `.com` is safer.
+
 ### 2.1 Rules for the name
 
 - One or two words. Short, easy to say, easy to spell.
