@@ -30,13 +30,21 @@ The layout can be similar. The icons, colours, name, and logo must be ours.
 The product name is **Thunderlook**. The owner chose it on 2026-12-17.
 Use "Thunderlook" for the app name, window title, About dialog, installer, and repo description.
 
-Before we publish a build, the owner must check these points from the name rules:
-- **Conflict found on 2026-12-17:** a small GitHub project `Vladk-el/ThunderLook` is a mail client for computers. Another GitHub project uses the same name and the same product type.
-- **Conflict found on 2026-12-17:** "Thunderlook Limited" is a software company in Hong Kong (`thunderlook.tech`).
-- The name starts with "Thunder", like the Mozilla mark "Thunderbird". It must not suggest that Mozilla makes or supports the app.
-- App Store, Microsoft Store, domain, and trademark checks are not done yet.
+### 2.0 Name check results (2026-12-17)
 
-If the owner keeps the name, the About dialog and README must say "not affiliated with Microsoft or Mozilla".
+| Check | Result |
+| --- | --- |
+| Apple App Store (US, iPhone and Mac) | No app named Thunderlook. The iTunes search gave 5 apps, all other names (for example "Oklahoma City Thunder"). |
+| Microsoft Store | No app named Thunderlook. The search gave other apps only. |
+| Domain `thunderlook.com` | Taken. Registered 2019-02-27, expires 2027-02-27, no web site. |
+| Domain `thunderlook.tech` | Taken. Used by Thunderlook Limited, a software company in Hong Kong. |
+| Domains `.net`, `.org`, `.app` | No record found. Likely free. Check with a registrar. |
+| Trade marks (UK, EU, US registers) | No exact THUNDERLOOK mark. Close live marks in class 9 (software): THUNDERBOOK (EU and UK), THUNDER (UK, filed 2026), Thunder Luck (EU), THUNDERLY (US). |
+| Other users of the name | `Vladk-el/ThunderLook` on GitHub is a mail client for computers. Thunderlook Limited is a software company in Hong Kong. |
+
+Result: **pick another name.** The `.com` domain is taken, a small mail client already uses the name, a software company uses the name, and close marks exist for software. Also "Thunder" is close to the Mozilla mark "Thunderbird".
+
+If the owner still keeps Thunderlook, the About dialog and README must say "not affiliated with Microsoft or Mozilla", and the owner must accept the risks above. Do not use `thunderlook.tech`.
 
 ### 2.1 Rules for the name
 
