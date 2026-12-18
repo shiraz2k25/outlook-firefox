@@ -126,11 +126,29 @@ Or start `source\obj-tb\dist\bin\thunderbird.exe` directly.
 
 ## 7. Status
 
+### Phase 2: source fork (2026-12-18)
+
+- Fork: <https://github.com/shiraz2k25/thunderbird-desktop> (made from `thunderbird/thunderbird-desktop`).
+- Work branch: `outlook-shell`, based on `fork/release` (`92a329ca3b`), pushed to the fork.
+- `origin` stays the read-only Mozilla remote. `git push` goes to `fork`.
+
+### Phase 3: first branding step (2026-12-18)
+
+- Build option: `ac_add_options --with-branding=comm/mail/branding/stratalook` in `source\mozconfig`.
+- New folder `comm/mail/branding/stratalook` in the fork branch `outlook-shell` (commit `e2e150d1`).
+  It holds our display name, brand strings, logo, app icons, About dialog style and installer images.
+  The Mozilla branding files in `comm/mail/branding/thunderbird` are not changed.
+- `comm/mail/app/module.ver`: Windows version info now says Stratalook, our copyright and "not affiliated" notice.
+- `comm/mail/base/content/aboutDialog.xhtml`: Mozilla donation and community links removed; adds our fork notice, MPL 2.0 line and links to the source and notes repos.
+- Build result: `BUILD_EXIT=0`. The window title shows "Home - Stratalook". The exe version info shows ProductName, FileDescription and CompanyName = Stratalook. The About dialog was not opened in a visual check.
+- Still open: `MOZ_APP_NAME`, `MOZ_APP_VENDOR` and `MOZ_APP_ID` (still `thunderbird`, `Mozilla`, Mozilla's ID in `comm/mail/moz.configure`), so the exe is still `thunderbird.exe` and the profile folder is still Thunderbird's. Changing them needs a full rebuild.
+- Still open: app rail and Outlook-style shell (Phase 3 second part), and installer branding (Phase 8).
+
 | Phase | State |
 | --- | --- |
 | 1. Build environment and first unmodified build | Build done (`BUILD_EXIT=0`, 118 min); `thunderbird.exe` starts with a test profile |
-| 2. Put fork on GitHub | Not started |
-| 3. Branding and shell | Not started |
+| 2. Put fork on GitHub | Done (2026-12-18): fork `shiraz2k25/thunderbird-desktop` made from `thunderbird/thunderbird-desktop` `release` (`92a329ca`); branch `outlook-shell` created and pushed |
+| 3. Branding and shell | In progress: own branding folder `comm/mail/branding/stratalook` (name, logo, icons, About text, exe metadata) is in the build. App identity values (name, vendor, ID), installer and layout shell are next |
 | 4. OAuth2 (Gmail, Hotmail) | Not started |
 | 5. Contacts | Not started |
 | 6. Calendar | Not started |

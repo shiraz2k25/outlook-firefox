@@ -189,7 +189,7 @@ General rules:
 
 - [x] Product name chosen and recorded in this file (Stratalook; checks in section 2.0d).
 - [ ] No "Outlook", "Microsoft", "Thunderbird", "Firefox", or "Mozilla" mark in the app UI, icon, installer, or window title.
-- [ ] Our own logo and icons in all sizes. No Mozilla artwork left. (Logo files are made, see section 3.0; not yet put in the app.)
+- [x] Our own logo and icons in all sizes. No Mozilla artwork left. (Done for the app build on 2026-12-18: folder `comm/mail/branding/stratalook` in branch `outlook-shell`, commit `e2e150d1`. Installer is not checked yet.)
 - [ ] No Microsoft or Mozilla images, icons, fonts, or sounds in the repo.
 - [ ] No Microsoft fonts bundled.
 - [ ] MPL 2.0 headers on our new files, and upstream notices unchanged.
