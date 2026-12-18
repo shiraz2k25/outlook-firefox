@@ -1,3 +1,55 @@
+# Fork source trees (Firefox root and comm/ Thunderbird).
+# They are separate Git repos, so keep them out of this notes repo.
 source/
+source-*/
+comm/
+
+# Build output folders (obj-tb, obj-*, obj_*, nested module obj dirs).
+obj/
+obj-*/
+obj_*/
+*-obj/
+*/obj/
+*/obj-*/
+**/obj-*/
+**/obj_*/
+**/*-obj/
+
+# Mozilla bootstrap, mach and build state.
+.mozbuild/
+**/.mozbuild/
+.mozbuild_state
+.mach_state
+mach_bootstrap.log
+
+# Compiled binaries and libraries.
+*.exe
+*.dll
+*.so
+*.so.*
+*.dylib
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+*.res
+*.ja
+*.node
+*.jar
+*.xpi
+*.mar
+
+# Temp files, logs and editor backups.
 *.log
-obj-tb/
+*.tmp
+*.temp
+*~
+*.bak
+*.orig
+*.rej
+*.swp
+tmp/
+.tmp/
+logs/
