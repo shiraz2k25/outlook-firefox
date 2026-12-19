@@ -145,14 +145,15 @@ Or start `source\obj-tb\dist\bin\thunderbird.exe` directly.
 - Release channel: `ac_add_options --enable-update-channel=release` added to `mozconfig` (2026-12-19).
 - Build result: `BUILD_EXIT=0` (full rebuild, 81 min). Output exe is `stratalook.exe`; `application.ini` has `Vendor=Stratalook`, `Name=Stratalook`, `Profile=Stratalook`, our ID. Exe version info: ProductName, FileDescription, CompanyName = Stratalook.
 - Runtime check with a fresh profile: window title `Home - Stratalook`. About dialog title `About Stratalook`; it shows Stratalook, version 162.0.1, `release` channel, fork/MPL notice and links.
-- Still open: release notes and update URLs still use `thunderbird.net` hosts (set `MOZ_APPUPDATE_HOST` / release notes URL later).
-- Still open: app rail and Outlook-style shell (Phase 3 second part), and installer branding (Phase 8).
+- Link cleanup (2026-12-19, commit `b82fa48e`): account hub footer now shows only Support (our GitHub issues) and Release notes; Donate and Privacy links removed. The old Release notes link used `live.thunderbird.net` because default pref files load in reverse alphabetical order, so `stratalook-branding.js` loaded before `all-thunderbird.js`. The pref file is now `pref/00-stratalook-branding.js` (commit `b0f25e4e`), and it loads last. `app.releaseNotesURL` now points to `https://github.com/shiraz2k25/thunderbird-desktop/releases`. Branding `LICENSE` rewritten.
+- Window shell (2026-12-19, commit `2bda9efd`): top bar shows `Stratalook / <area>` (Mail, Calendar, Contacts) beside the search box, with an account avatar button that opens Account Hub. App rail shows only Mail, Calendar and Contacts, in that order (order set by CSS). Files: `comm/mail/base/content/stratalookShell.js`, `comm/mail/themes/shared/mail/stratalookShell.css`, plus edits in `unifiedToolbarTemplates.inc.xhtml`, `messenger.xhtml`, `base/jar.mn`, `themes/shared/jar.inc.mn`. Runtime check with a fresh profile: top bar, rail order, area name change on space switch, and avatar button to Account Hub.
+- Still open: `MOZ_APPUPDATE_HOST` is still `aus.thunderbird.net`; `comm/mail/config/whats_new_page.yml` still uses `live.thunderbird.net`. Tabs row under the top bar is still Thunderbird's tab strip. Installer branding is Phase 8.
 
 | Phase | State |
 | --- | --- |
 | 1. Build environment and first unmodified build | Build done (`BUILD_EXIT=0`, 118 min); `thunderbird.exe` starts with a test profile |
 | 2. Put fork on GitHub | Done (2026-12-18): fork `shiraz2k25/thunderbird-desktop` made from `thunderbird/thunderbird-desktop` `release` (`92a329ca`); branch `outlook-shell` created and pushed |
-| 3. Branding and shell | In progress: branding folder `comm/mail/branding/stratalook` and app identity (exe `stratalook.exe`, vendor/ID/profile Stratalook) are in the build; window title and About dialog show Stratalook. App rail and Outlook-style shell, installer branding are next |
+| 3. Branding and shell | In progress: branding folder `comm/mail/branding/stratalook`, app identity (exe `stratalook.exe`, profile Stratalook), link cleanup and first window shell (top bar with app title, area name, search, account avatar; app rail with Mail, Calendar, Contacts) are in the build. Installer branding is next (Phase 8) |
 | 4. OAuth2 (Gmail, Hotmail) | Not started |
 | 5. Contacts | Not started |
 | 6. Calendar | Not started |
