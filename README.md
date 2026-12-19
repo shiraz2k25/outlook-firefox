@@ -141,14 +141,18 @@ Or start `source\obj-tb\dist\bin\thunderbird.exe` directly.
 - `comm/mail/app/module.ver`: Windows version info now says Stratalook, our copyright and "not affiliated" notice.
 - `comm/mail/base/content/aboutDialog.xhtml`: Mozilla donation and community links removed; adds our fork notice, MPL 2.0 line and links to the source and notes repos.
 - Build result: `BUILD_EXIT=0`. The window title shows "Home - Stratalook". The exe version info shows ProductName, FileDescription and CompanyName = Stratalook. The About dialog was not opened in a visual check.
-- Still open: `MOZ_APP_NAME`, `MOZ_APP_VENDOR` and `MOZ_APP_ID` (still `thunderbird`, `Mozilla`, Mozilla's ID in `comm/mail/moz.configure`), so the exe is still `thunderbird.exe` and the profile folder is still Thunderbird's. Changing them needs a full rebuild.
+- App identity (2026-12-19, commit `0ad0c390`): `comm/mail/moz.configure` now sets `MOZ_APP_NAME=stratalook`, `MOZ_APP_VENDOR=Stratalook`, `MOZ_APP_ID={85ea950b-2aa7-4d4c-9c44-cd89fe52c359}`, `MOZ_APP_BASENAME=Stratalook`, `MOZ_APP_PROFILE=Stratalook` (non-enterprise). The Windows VisualElements file is renamed to `stratalook.VisualElementsManifest.xml` and packaged as `@MOZ_APP_NAME@.VisualElementsManifest.xml`.
+- Release channel: `ac_add_options --enable-update-channel=release` added to `mozconfig` (2026-12-19).
+- Build result: `BUILD_EXIT=0` (full rebuild, 81 min). Output exe is `stratalook.exe`; `application.ini` has `Vendor=Stratalook`, `Name=Stratalook`, `Profile=Stratalook`, our ID. Exe version info: ProductName, FileDescription, CompanyName = Stratalook.
+- Runtime check with a fresh profile: window title `Home - Stratalook`. About dialog title `About Stratalook`; it shows Stratalook, version 162.0.1, `release` channel, fork/MPL notice and links.
+- Still open: release notes and update URLs still use `thunderbird.net` hosts (set `MOZ_APPUPDATE_HOST` / release notes URL later).
 - Still open: app rail and Outlook-style shell (Phase 3 second part), and installer branding (Phase 8).
 
 | Phase | State |
 | --- | --- |
 | 1. Build environment and first unmodified build | Build done (`BUILD_EXIT=0`, 118 min); `thunderbird.exe` starts with a test profile |
 | 2. Put fork on GitHub | Done (2026-12-18): fork `shiraz2k25/thunderbird-desktop` made from `thunderbird/thunderbird-desktop` `release` (`92a329ca`); branch `outlook-shell` created and pushed |
-| 3. Branding and shell | In progress: own branding folder `comm/mail/branding/stratalook` (name, logo, icons, About text, exe metadata) is in the build. App identity values (name, vendor, ID), installer and layout shell are next |
+| 3. Branding and shell | In progress: branding folder `comm/mail/branding/stratalook` and app identity (exe `stratalook.exe`, vendor/ID/profile Stratalook) are in the build; window title and About dialog show Stratalook. App rail and Outlook-style shell, installer branding are next |
 | 4. OAuth2 (Gmail, Hotmail) | Not started |
 | 5. Contacts | Not started |
 | 6. Calendar | Not started |

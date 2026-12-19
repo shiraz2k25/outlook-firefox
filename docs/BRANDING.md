@@ -130,6 +130,18 @@ Change the name in all of these places (Phase 3):
 
 Do not edit the upstream Thunderbird files "in place" as a branding method. Keep our branding in our own folder and in our branch `outlook-shell`, so upstream updates stay easy.
 
+### 2.2.1 Identity values in use (2026-12-19)
+
+Set in `comm/mail/moz.configure` on branch `outlook-shell` (commit `0ad0c390`):
+- `MOZ_APP_NAME`: `stratalook` (output exe `stratalook.exe`)
+- `MOZ_APP_VENDOR`: `Stratalook`
+- `MOZ_APP_ID`: `{85ea950b-2aa7-4d4c-9c44-cd89fe52c359}` (new, generated for Stratalook; not shared with Mozilla or Thunderbird)
+- `MOZ_APP_BASENAME`: `Stratalook`
+- `MOZ_APP_PROFILE`: `Stratalook` (Windows/macOS), `stratalook` (other)
+- Windows tile file: `stratalook.VisualElementsManifest.xml` (renamed from `thunderbird.VisualElementsManifest.xml` in our branding folder), packaged as `@MOZ_APP_NAME@.VisualElementsManifest.xml`.
+
+Note: release notes and update URLs still point to `thunderbird.net` hosts; change them when the update server is ready.
+
 ### 2.3 Provider names
 
 - "Gmail", "Google", "Hotmail", "Outlook.com", and "Microsoft" may appear only to name the account provider the user signs in to, for example "Sign in with Google" or "Add Outlook.com account".
