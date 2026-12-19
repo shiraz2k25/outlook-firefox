@@ -149,12 +149,26 @@ Or start `source\obj-tb\dist\bin\thunderbird.exe` directly.
 - Window shell (2026-12-19, commit `2bda9efd`): top bar shows `Stratalook / <area>` (Mail, Calendar, Contacts) beside the search box, with an account avatar button that opens Account Hub. App rail shows only Mail, Calendar and Contacts, in that order (order set by CSS). Rail button tooltips and aria-labels renamed to Mail, Calendar and Contacts (commit `202a67ea`). Rail collapse button and tab strip hidden (commits `d59c6198`, `0b3e0a3b`). Files: `comm/mail/base/content/stratalookShell.js`, `comm/mail/themes/shared/mail/stratalookShell.css`, plus edits in `unifiedToolbarTemplates.inc.xhtml`, `messenger.xhtml`, `base/jar.mn`, `themes/shared/jar.inc.mn`, `messenger.ftl`. Runtime check with a fresh profile: top bar, rail order, area name change on space switch, and avatar button to Account Hub.
 - Still open: `MOZ_APPUPDATE_HOST` is still `aus.thunderbird.net` (kept by user decision); `comm/mail/config/whats_new_page.yml` still uses `live.thunderbird.net`. Help links in email setup forms now point to GitHub issues. Rail collapse button and tab strip are hidden. Installer branding is Phase 8.
 
+### Phase 4: OAuth2 (2026-12-19)
+
+- Thunderbird's OAuth2 infrastructure is reused (`OAuth2Providers.sys.mjs`, `OAuth2.sys.mjs`, account creation templates).
+- Client IDs and secrets replaced with placeholder constants in `comm/mailnews/base/src/OAuth2Providers.sys.mjs`:
+  - `YOUR_GOOGLE_CLIENT_ID` (issuer `accounts.google.com`)
+  - `YOUR_GOOGLE_CLIENT_SECRET` (issuer `accounts.google.com`)
+  - `YOUR_MS_CLIENT_ID` (issuer `login.microsoftonline.com`)
+- Google scopes: `https://mail.google.com/`, `.../auth/calendar`, `.../auth/carddav` (stock Thunderbird scopes).
+- Microsoft scopes: `IMAP.AccessAsUser.All`, `POP.AccessAsUser.All`, `SMTP.Send`, `offline_access` (stock Thunderbird scopes).
+- Microsoft has no client secret (desktop public client).
+- Steps to register own OAuth apps are documented in `docs/OAUTH.md`.
+- User must register OAuth apps with Google and Microsoft, then fill in the placeholder values locally.
+- Account setup UI already supports OAuth2 sign-in via external browser (Google uses PKCE, Microsoft does not use PKCE in Thunderbird's code).
+
 | Phase | State |
 | --- | --- |
 | 1. Build environment and first unmodified build | Build done (`BUILD_EXIT=0`, 118 min); `thunderbird.exe` starts with a test profile |
 | 2. Put fork on GitHub | Done (2026-12-18): fork `shiraz2k25/thunderbird-desktop` made from `thunderbird/thunderbird-desktop` `release` (`92a329ca`); branch `outlook-shell` created and pushed |
 | 3. Branding and shell | In progress: branding folder `comm/mail/branding/stratalook`, app identity (exe `stratalook.exe`, profile Stratalook), link cleanup and first window shell (top bar with app title, area name, search, account avatar; app rail with Mail, Calendar, Contacts) are in the build. Installer branding is next (Phase 8) |
-| 4. OAuth2 (Gmail, Hotmail) | Not started |
+| 4. OAuth2 (Gmail, Hotmail) | In progress: OAuth client IDs and secrets replaced with placeholder constants in `OAuth2Providers.sys.mjs` (`YOUR_GOOGLE_CLIENT_ID`, `YOUR_GOOGLE_CLIENT_SECRET`, `YOUR_MS_CLIENT_ID`). User must register own OAuth apps per `docs/OAUTH.md` and fill in values. |
 | 5. Contacts | Not started |
 | 6. Calendar | Not started |
 | 7. Integrate and polish | Not started |
